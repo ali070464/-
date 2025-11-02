@@ -1,0 +1,50 @@
+```html
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>عارض الكتاب وشرح الصفحات</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <!-- PDF.js from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.10.141/pdf.min.js"></script>
+  <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.10.141/pdf.worker.min.js';</script>
+</head>
+<body>
+  <header>
+    <h1>عارض الكتاب وشرح الصفحات</h1>
+  </header>
+
+  <main>
+    <section id="left">
+      <h2>الكتب الموجودة</h2>
+      <ul id="pdf-list">
+        {% if pdfs %}
+          {% for p in pdfs %}
+            <li><button class="pdf-btn" data-pdf="{{ p }}">{{ p }}</button></li>
+          {% endfor %}
+        {% else %}
+          <li>لا توجد ملفات PDF في المستودع.</li>
+        {% endif %}
+      </ul>
+    </section>
+
+    <section id="viewer">
+      <div id="controls">
+        <button id="prev-page">السابق</button>
+        <span>الصفحة: <span id="page-num">0</span> / <span id="page-count">0</span></span>
+        <button id="next-page">التالي</button>
+      </div>
+      <canvas id="pdf-canvas"></canvas>
+
+      <div id="explanation">
+        <h3>شرح الصفحة</h3>
+        <pre id="explanation-content">اختر كتابًا وصفحة لعرض الشرح.</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
+```
